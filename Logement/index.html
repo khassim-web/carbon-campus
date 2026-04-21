@@ -1,51 +1,57 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Calcul d'emprunt carbone </title>
-        <script type="text/javascript" src="script.js" defer></script>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur d'empreinte carbone - Logement</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
     <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
+</head>
+<body>
+    <header>
         <nav>
-            <header>
-        <ul>
-            <li class="menu0"><a href="../index.html">Acceuil</a></li>
-            <li class="menu1" ><a href="../Logement/index.html">Logement</a></li>
-            <li class="menu2"><a href="../Numerique/index.html">Numérique</a></li>
-            <li class="menu3"><a href="../Alimentation/index.html ">Alimentation</a></li>
-            <li class="menu4"><a href="../Transport/INDEX.HTML">Transport</a></li>
-        </ul>
-    </header>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li class="active"><a href="../Logement/index.html">Logement</a></li>
+                <li><a href="../Numerique/index.html">Numérique</a></li>
+                <li><a href="../Alimentation/index.html">Alimentation</a></li>
+                <li><a href="../Transport/INDEX.HTML">Transport</a></li>
+            </ul>
         </nav>
+        <div class="header-content">
+            <h1>Empreinte carbone du logement</h1>
+            <p>Estimez l'impact de vos appareils électroménagers</p>
+        </div>
+    </header>
 
+    <main>
+        <div class="card">
+            <h2>Sélectionnez vos appareils</h2>
+            <p class="hint">Maintenez <kbd>Ctrl</kbd> (ou <kbd>Cmd</kbd>) pour sélectionner plusieurs appareils.</p>
+            <select id="mon_select" multiple>
+                <option value="Bouilloire">Bouilloire</option>
+                <option value="Cafetière à dosettes">Cafetière à dosettes</option>
+                <option value="Cafetière filtre">Cafetière filtre</option>
+                <option value="Four électrique">Four électrique</option>
+                <option value="Lave-vaisselle">Lave-vaisselle</option>
+                <option value="Lave-linge">Lave-linge</option>
+                <option value="Réfrigérateur">Réfrigérateur</option>
+                <option value="Aspirateur">Aspirateur</option>
+                <option value="Climatiseur">Climatiseur</option>
+                <option value="Micro-ondes">Micro-ondes</option>
+            </select>
+            <button id="bouton">Calculer mon empreinte</button>
+        </div>
 
-    
-        <h1>Bienvenu !</h1>
+        <div class="result-card" id="result-card">
+            <p id="mon_p"></p>
+            <canvas id="logement-chart"></canvas>
+        </div>
+    </main>
 
-    <p class="p1"> Calculatrice d'emprunt carbone des objets électromémangers que vous possédez chez vous. </p> 
-    <p class="p1">Sélectionner dans cette liste les objets électromémangers que vous utilisez !</p>
-
-        <select  id="mon_select"   multiple >
-            
-            <option value="Bouilloire">Bouilloire</option>
-            <option value="Cafetière à dosettes">Cafetière à dosette</option>
-            <option value="Cafetière filtre">Cafetière expresso</option>
-            <option value="Four électrique">four electrique</option>
-            <option value="Lave-vaisselle">Climatiseur</option>
-            <option value="Lave-linge">Lave-vaisselle</option>
-            <option value="Réfrigérateur">Réfrigérateur</option>
-            <option value="Aspirateur">Aspirateur</option>
-            <option value="Climatiseur">Climatiseur</option>
-
-            <option value="Micro-ondes">Micro-ondes</option>
-
-        </select><br><br>
-        <p id="mon_p"></p>
-
-
-        <button id="bouton">Calculer</button>
-        
-    </body>
-    </html>
+    <footer>
+        <p>&copy; 2025 — Réalisé par Moussa Sané, étudiant à l'UT2J.</p>
+    </footer>
+</body>
+</html>
