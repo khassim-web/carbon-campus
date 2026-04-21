@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur d'empreinte carbone - Alimentation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"defer></script>
+</head>
+<body>
+    <header>
+        <h1>Calculateur d'empreinte carbone</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="../Transport/INDEX.HTML">Transport</a></li>
+                <li class="active"><a href="/Alimentation/index.html">Alimentation</a></li>
+                <li class="active"><a href="../Numerique/index.html">Numerique</a></li>
+                <li class="active"><a href="../Logement/index.html">Logement</a></li>
+
+
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Impact carbone de votre alimentation</h2>
+            <p>L'alimentation représente environ 25% de l'empreinte carbone individuelle. Renseignez vos habitudes alimentaires pour calculer votre impact.</p>
+        </section>
+
+        <section class="calculator">
+            <form id="food-carbon-form">
+                <h3>Vos habitudes alimentaires sur une semaine universitaire</h3>
+                
+                <article class="meal-section">
+                    <h4>Petit-déjeuner</h4>
+                    <fieldset>
+                        <legend>Type et fréquence</legend>
+                        <label for="breakfast-type">Type habituel :</label>
+                        <select id="breakfast-type">
+                            <option value="continental">Continental (pain, beurre, confiture)</option>
+                            <option value="cereal">Céréales avec lait</option>
+                            <option value="english">Plutot salée</option>
+                            <option value="vegan">Petit-déjeuner végétarien</option>
+                            <option value="skip">Je ne prends pas de petit-déjeuner</option>
+                        </select>
+                        
+                        <label for="breakfast-frequency">Fréquence (jours/semaine) :</label>
+                        <input type="number" id="breakfast-frequency" min="0" max="7" value="5">
+                    </fieldset>
+                </article>
+
+                <article class="meal-section">
+                    <h4>Déjeuner</h4>
+                    <fieldset>
+                        <legend>Types de repas</legend>
+                        <label for="lunch-meat-red">Repas avec viande rouge :</label>
+                        <input type="number" id="lunch-meat-red" min="0" max="7" value="1">
+                        
+                        <label for="lunch-meat-white">Repas avec viande blanche :</label>
+                        <input type="number" id="lunch-meat-white" min="0" max="7" value="1">
+                        
+                        <label for="lunch-fish">Repas avec poisson :</label>
+                        <input type="number" id="lunch-fish" min="0" max="7" value="1">
+                        
+                        <label for="lunch-vegetarian">Repas végétariens :</label>
+                        <input type="number" id="lunch-vegetarian" min="0" max="7" value="1">
+                        
+                        
+                    </fieldset>
+                    
+                    <fieldset>
+                        <legend>Lieu habituel du déjeuner</legend>
+                        <select id="lunch-location">
+                            <option value="university">Restaurant universitaire</option>
+                            <option value="homemade">Fait maison (apporté)</option>
+                            <option value="restaurant">Restaurant</option>
+                            <option value="fastfood">Fast-food</option>
+                        </select>
+                    </fieldset>
+                </article>
+
+                <article class="meal-section">
+                    <h4>Dîner</h4>
+                    <fieldset>
+                        <legend>Types de repas</legend>
+                        <label for="dinner-meat-red">Repas avec viande rouge :</label>
+                        <input type="number" id="dinner-meat-red" min="0" max="7" value="1">
+                        
+                        <label for="dinner-meat-white">Repas avec viande blanche :</label>
+                        <input type="number" id="dinner-meat-white" min="0" max="7" value="1">
+                        
+                        <label for="dinner-fish">Repas avec poisson :</label>
+                        <input type="number" id="dinner-fish" min="0" max="7" value="1">
+                        
+                        <label for="dinner-vegetarian">Repas végétariens :</label>
+                        <input type="number" id="dinner-vegetarian" min="0" max="7" value="2">
+                        
+                        
+                    </fieldset>
+                </article>
+                
+                <article class="food-origin">
+                    <h4>Origine des produits alimentaires</h4>
+                    <fieldset>
+                        <legend>Provenance et production</legend>
+                        <label for="local-food-percentage">Pourcentage de produits locaux (< 100km) :</label>
+                        <input type="range" id="local-food-percentage" min="0" max="100" value="30">
+                        <output id="local-food-value">30%</output>
+                        
+                        <label for="organic-percentage">Pourcentage de produits bio :</label>
+                        <input type="range" id="organic-percentage" min="0" max="100" value="20">
+                        <output id="organic-value">20%</output>
+                    </fieldset>
+                </article>
+                
+                <article class="snacks-section">
+                    <h4>Collations et boissons</h4>
+                    <fieldset>
+                        <legend>Consommations quotidiennes</legend>
+                        <label for="coffee-count">Cafés par jour :</label>
+                        <input type="number" id="coffee-count" min="0" max="10" value="2">
+                        
+                        <label for="bottled-water">Bouteilles d'eau en plastique par semaine :</label>
+                        <input type="number" id="bottled-water" min="0" max="20" value="0">
+                        
+                        <label for="snack-count">Snacks emballés par semaine :</label>
+                        <input type="number" id="snack-count" min="0" max="20" value="3">
+                    </fieldset>
+                </article>
+                
+                <article class="food-waste">
+                    <h4>Gaspillage alimentaire</h4>
+                    <fieldset>
+                        <legend>Estimation du gaspillage</legend>
+                        <label for="food-waste-percentage">Pourcentage de nourriture gaspillée :</label>
+                        <input type="range" id="food-waste-percentage" min="0" max="50" value="10">
+                        <output id="food-waste-value">10%</output>
+                    </fieldset>
+                </article>
+                
+                <button type="submit" id="calculate-button">Calculer mon empreinte</button>
+            </form>
+        </section>
+        
+        <section id="results" class="hidden">
+            <h3>Votre empreinte carbone alimentaire</h3>
+            <article class="carbon-total">
+                <p>Total hebdomadaire : <output id="weekly-carbon">0</output> kg de CO₂e</p>
+                <p>Moyenne quotidienne : <output id="daily-carbon">0</output> kg de CO₂e</p>
+            </article>
+            
+            <article class="carbon-breakdown">
+                <h4>Répartition par catégorie</h4>
+                <figure>
+                    <canvas id="carbon-chart"></canvas>
+                    <figcaption>Répartition de votre empreinte carbone alimentaire par type de repas</figcaption>
+                </figure>
+            </article>
+            
+            <article class="comparison">
+                <h4>Comparaison</h4>
+                <p>Votre empreinte alimentaire est <output id="comparison-result"></output> que la moyenne des étudiants.</p>
+            </article>
+            
+            
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 - Calculateur d'empreinte carbone - Défi 4</p>
+    </footer>
+    
+    
+</body>
+</html>

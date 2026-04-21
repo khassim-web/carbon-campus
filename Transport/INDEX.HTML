@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Empreinte Carbone - Transports</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Feuille de style -->
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- En-tête -->
+  <header>
+    <nav>
+      <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../Transport/INDEX.HTML">Transport</a></li>
+          <li class="active"><a href="../Alimentation/index.html">Alimentation</a></li>
+          <li class="active"><a href="../Numerique/index.html">Numerique</a></li>
+          <li class="active"><a href="../Logement/index.html">Logement</a></li>
+
+
+      </ul>
+    </nav>
+    <div class="header-content">
+      <h1>Calculateur d'Empreinte Carbone des Transports</h1>
+      <p>Découvrez l’impact environnemental de vos trajets hebdomadaires</p>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main>
+    <div class="form-section">
+      <h2>Entrez les détails de vos trajets</h2>
+      <form id="trajets-form">
+        <div class="form-group">
+          <label for="distance">Distance (en km) :</label>
+          <input type="number" id="distance" required>
+        </div>
+
+        <div class="form-group">
+          <label for="transport">Mode de transport :</label>
+          <select id="transport">
+            <option value="car">Voiture thermique</option>
+            <option value="bus">Bus</option>
+            <option value="bike">Vélo</option>
+            <option value="train">Train</option>
+            <option value="metro">Métro</option>
+            <option value="tram">Tram</option>
+            <option value="scooter">Trottinette électrique</option>
+            <option value="walk">Marche</option>
+            <option value="carpool">Covoiturage</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="nb-trips">Nombre de trajets par semaine :</label>
+          <input type="number" id="nb-trips" required>
+        </div>
+
+        <button type="submit">Calculer l'empreinte carbone</button>
+      </form>
+    </div>
+
+    <!-- Résultats -->
+    <div class="resultat" id="resultat" style="display: none;">
+      <h3>Impact carbone pour <span id="transport-name"></span></h3>
+      <p>Votre empreinte carbone pour les trajets est de : <strong id="total-emission"></strong> g CO₂e par semaine.</p>
+      
+      <h4>Détails par catégorie :</h4>
+      <ul>
+        <li><strong>Fabrication :</strong> <span id="fabrication"></span> g CO₂e</li>
+        <li><strong>Usage :</strong> <span id="usage"></span> g CO₂e</li>
+        <li><strong>Total :</strong> <span id="total"></span> g CO₂e</li>
+      </ul>
+
+      <!-- Camembert -->
+      <canvas id="camembert-transport" width="300" height="300"></canvas>
+
+      <!-- Progress bar -->
+      <div style="margin-top: 20px;">
+        <label>Répartition de l'empreinte carbone :</label>
+        <progress id="progress-bar" value="0" max="100"></progress>
+        <p>Fabrication: <span id="fabrication-percent"></span>%</p>
+        <p>Usage: <span id="usage-percent"></span>%</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer>
+    <p>&copy; 2025 - Réalisé par KADY MERVEILLE, étudiante à l'UT2J. Tous droits réservés.</p>
+  </footer>
+
+  <!-- Script JavaScript -->
+  <script src="JS/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+body{
+    background-image:url("https://images.unsplash.com/photo-1472396961693-142e6e269027?q=80&w=1552&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" );
+    background-size: cover;         /* pour que l’image couvre tout l’écran */
+    background-repeat: no-repeat;   /* pour éviter que l’image se répète */
+    background-position:center 65%;
+    
+}
+
+  
+
+
+  header {
+    background-color: #049e75;
+    color: white;
+    padding: 1rem 0;
+}
+
+header h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+nav li {
+    margin: 0 1rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem;
+    font-size: 30px;
+    
+}
+
+
+  .menu0:hover{
+    border-top:5px solid black ;
+  
+  }
+  .menu1:hover{
+    border-top: 5px solid red;
+    
+  
+  }
+  .menu2:hover{
+    border-top:5px solid blue ;
+    
+  }
+  .menu3:hover{
+    border-top:5px solid yellow ;
+    
+  }
+  .menu4:hover{
+    border-top:5px solid orange;
+    
+  
+  }
+  
+  h1{
+    text-align :center;
+    color:white;
+    text-decoration:underline;
+    text-shadow: 1px 3px  1px red;
+  }
+h1{
+    color:chartreuse;
+    text-align: center;
+    font-size: 50px;
+}
+
+#mon_select {
+    position:relative ;
+    left: 20%;
+    width: 300px;
+    height: 170px;
+    font-size: 16px;
+    width: 400px;
+    
+      
+  }
+  .p1{
+    color:aqua;
+    font-size: 25px;
+  }
+  #mon_p{
+    font-size:  25px;
+    color:aqua;
+  }
+  #bouton{
+    position: relative;
+    left: 35%;
+    font-size: 20px;
+    border-radius: 5px;
+    background-color: mediumspringgreen;
+    cursor: pointer;
+    
+    
+
+  }
+
+  #bouton:hover{
+        background:white;
+        color: green;
+        align-items: center;
+      
+      
+
+  }
